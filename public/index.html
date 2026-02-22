@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ResBook - Rezerwacja stolika</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="top"></div>
+    <header style="position:sticky;top:0;z-index:1000;background:rgba(255,255,255,0.98);box-shadow:0 2px 16px rgba(0,0,0,0.07);backdrop-filter:saturate(1.2) blur(2px);transition:background .18s;">
+        <div class="container header-flex" style="display:flex;align-items:center;">
+            <a href="#" class="logo" style="display:flex;align-items:center;gap:10px;">
+                <img src="screens/ResBookLogo.png" alt="ResBook Logo" height="44" style="height:44px;width:auto;max-width:180px;object-fit:contain;vertical-align:middle;">
+            </a>
+            <nav style="margin-left:auto;">
+                <ul style="display:flex;align-items:center;gap:16px;">
+                    <li><a href="#top">Start</a></li>
+                    <li><a href="przegladaj.html">Przeglądaj restauracje</a></li>
+                    <li><a href="onas.html">O nas</a></li>
+                    <li><a href="kontakt.html">Kontakt</a></li>
+                    <li><button id="theme-toggle" type="button" class="theme-toggle" aria-pressed="false">Ciemny</button></li>
+                    <li><a href="#" class="login-btn modal-trigger" data-modal="login" style="color:#fff;font-weight:700;background:#1e7e34;padding:7px 22px;border-radius:22px;box-shadow:0 2px 8px rgba(30,126,52,0.13);margin-left:8px;transition:background .18s;">Zaloguj się</a></li>
+                    <li><a href="#" class="register-btn modal-trigger" data-modal="register" style="color:#fff;font-weight:700;background:#2d7a4b;padding:7px 22px;border-radius:22px;box-shadow:0 2px 8px rgba(45,122,75,0.13);margin-left:8px;transition:background .18s;">Zarejestruj się</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <div class="marquee-bar">
+        <div class="marquee-content">
+            Nowość: ResBook obsługuje już ponad 1000 restauracji w Polsce! | Zarezerwuj stolik online w kilka sekund | Dołącz do naszego newslettera i odbierz rabat na pierwszą rezerwację!
+        </div>
+    </div>
+    <main>
+        <section class="hero">
+            <div class="hero-bg" style="background: url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=2200&q=80') center/cover no-repeat; min-height: 900px; position:relative; overflow:hidden; display:flex; align-items:center; justify-content:center;">
+                <div class="container hero-content" style="display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 64px; min-height: 800px; max-width:1400px; margin:0 auto;">
+                    <div class="hero-left" style="flex:1; min-width:280px;">
+                        <h2 style="font-size:2.9rem; font-weight:800; color:#fff; text-shadow:0 2px 16px rgba(0,0,0,0.22); margin-bottom: 16px; letter-spacing:-1px;">
+                            <span style="background:rgba(255,255,255,0.13); border-radius:12px; padding:0 16px;">Zarezerwuj stolik online</span>
+                        </h2>
+                        <p style="color:#fff; font-size:1.28rem; margin-bottom: 22px; text-shadow:0 2px 8px rgba(0,0,0,0.18); max-width: 520px;">Odkryj najlepsze restauracje w Twoim mieście i zarezerwuj stolik w kilka sekund. Szybko, wygodnie i bez stresu!</p>
+                        <ul style="list-style:none; padding:0; margin:0 0 24px 0; display:grid; grid-template-columns:1fr 1fr; gap:14px; max-width:420px;">
+                            <li style="display:flex;align-items:center;gap:10px;background:rgba(255,255,255,0.13);border-radius:8px;padding:8px 14px;backdrop-filter:blur(2px);color:#fff;font-weight:500;"><img src='https://img.icons8.com/ios-filled/32/ffffff/clock--v1.png' alt='Szybko' style='width:28px;height:28px;'>Natychmiastowa rezerwacja</li>
+                            <li style="display:flex;align-items:center;gap:10px;background:rgba(255,255,255,0.13);border-radius:8px;padding:8px 14px;backdrop-filter:blur(2px);color:#fff;font-weight:500;"><img src='https://img.icons8.com/ios-filled/32/ffffff/discount--v1.png' alt='Rabaty' style='width:28px;height:28px;'>Rabaty dla subskrybentów</li>
+                            <li style="display:flex;align-items:center;gap:10px;background:rgba(255,255,255,0.13);border-radius:8px;padding:8px 14px;backdrop-filter:blur(2px);color:#fff;font-weight:500;"><img src='https://img.icons8.com/ios-filled/32/ffffff/verified-account.png' alt='Zweryfikowane opinie' style='width:28px;height:28px;'>Zweryfikowane opinie gości</li>
+                            <li style="display:flex;align-items:center;gap:10px;background:rgba(255,255,255,0.13);border-radius:8px;padding:8px 14px;backdrop-filter:blur(2px);color:#fff;font-weight:500;"><img src='https://img.icons8.com/ios-filled/32/ffffff/restaurant-table.png' alt='Wybór restauracji' style='width:28px;height:28px;'>Ponad 1000 restauracji</li>
+                        </ul>
+                        <div style="margin-top:10px;">
+
+                        </div>
+                    </div>
+                                        <div class="hero-right" style="flex:1; min-width:320px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:18px;">
+                        <div class="hero-browse-cta">
+                            <div class="hero-browse-cta__title">Chcesz wyszukać restauracje?</div>
+                            <div class="hero-browse-cta__desc">Przejdź do listy i filtrów, aby znaleźć coś dla siebie.</div>
+                            <a class="hero-browse-cta__link" href="przegladaj.html">Przeglądaj restauracje</a>
+                        </div>
+                        <div style="margin-top:8px;display:flex;flex-direction:column;align-items:center;gap:8px;">
+                            <span style="color:#fff;font-size:1.04rem;">Szybkie linki:</span>
+                            <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;">
+                                <a href="#restaurants" style="color:#fff;background:rgba(45,122,75,0.85);padding:6px 16px;border-radius:16px;text-decoration:none;font-weight:500;transition:background .18s;">Popularne restauracje</a>
+                                <a href="#" style="color:#fff;background:rgba(45,122,75,0.85);padding:6px 16px;border-radius:16px;text-decoration:none;font-weight:500;transition:background .18s;">Zobacz promocje</a>
+                            </div>
+                        </div>
+                        <div class="hero-visual-effect" style="margin-top:18px;position:relative;width:100%;display:flex;justify-content:center;">
+                            <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=400&q=80" alt="Restauracja" style="width:120px;height:120px;object-fit:cover;border-radius:50%;box-shadow:0 4px 24px rgba(0,0,0,0.18);border:4px solid #fff;animation:heroPulse 2.5s infinite alternate;">
+                            <div style="position:absolute;top:8px;right:calc(50% - 60px);background:#2d7a4b;color:#fff;padding:4px 14px;border-radius:16px;font-size:0.98rem;font-weight:600;box-shadow:0 2px 8px rgba(0,0,0,0.10);">Nowość!</div>
+                        </div>
+                    </div>
+                </div>
+                <style>
+                @keyframes heroPulse {
+                  0% { transform: scale(1); box-shadow:0 4px 24px rgba(0,0,0,0.18); }
+                  100% { transform: scale(1.08); box-shadow:0 8px 32px rgba(0,0,0,0.22); }
+                }
+                </style>
+            </div>
+        </section>
+        <section class="restaurants" id="restaurants">
+            <div class="container">
+                <h3>Popularne restauracje</h3>
+                <div class="restaurant-filters">
+                    <button class="filter-btn active" data-type="all">Wszystkie</button>
+                    <button class="filter-btn" data-type="wegetariańska">Wegetariańska</button>
+                    <button class="filter-btn" data-type="ryby">Ryby i owoce morza</button>
+                    <button class="filter-btn" data-type="włoska">Włoska</button>
+                    <button class="filter-btn" data-type="grill">Steki i grill</button>
+                    <button class="filter-btn" data-type="fusion">Fusion</button>
+                    <button class="filter-btn" data-type="polska">Polska tradycyjna</button>
+                    <button class="filter-btn" data-type="azjatycka">Azjatycka</button>
+                    <button class="filter-btn" data-type="francuska">Francuska</button>
+                    <button class="filter-btn" data-type="grecka">Grecka</button>
+                    <button class="filter-btn" data-type="premium">Premium</button>
+                    <button class="filter-btn" data-type="tanie">Tanie</button>
+                    <button class="filter-btn" data-type="romantyczna">Romantyczna</button>
+                    <button class="filter-btn" data-type="ogr" data-feature="ogr">Ogródek</button>
+                    <button class="filter-btn" data-type="parking" data-feature="parking">Parking</button>
+                    <button class="filter-btn" data-type="dostawa" data-feature="dostawa">Dostawa</button>
+                </div>
+                <div class="restaurant-cards">
+                 
+                </div>
+              
+                <div id="restaurant-modal" class="modal" style="display:none;">
+                    <div class="modal-content">
+                        <span class="close-modal">&times;</span>
+                        <div id="modal-details"></div>
+                    </div>
+                </div>
+                </div>
+                <div class="restaurants-extra-info">
+                    <h4 class="extra-info-title">Dlaczego warto rezerwować przez ResBook?</h4>
+                    <div class="extra-info-features">
+                        <div class="extra-feature">
+                            <img src="https://img.icons8.com/ios-filled/120/2d7a4b/price-tag.png" alt="Najlepsza cena">
+                            <div>
+                                <strong>Najlepsza cena</strong>
+                                <p>Gwarancja najlepszej ceny i dostępności stolików w wybranych restauracjach.</p>
+                            </div>
+                        </div>
+                        <div class="extra-feature">
+                            <img src="https://img.icons8.com/ios-filled/120/2d7a4b/verified-account.png" alt="Zweryfikowane opinie">
+                            <div>
+                                <strong>Zweryfikowane opinie</strong>
+                                <p>Wszystkie recenzje pochodzą od prawdziwych gości – wiesz, czego się spodziewać.</p>
+                            </div>
+                        </div>
+                        <div class="extra-feature">
+                            <img src="https://img.icons8.com/ios-filled/120/2d7a4b/settings.png" alt="Łatwe zarządzanie">
+                            <div>
+                                <strong>Łatwe zarządzanie</strong>
+                                <p>Intuicyjny panel do zarządzania rezerwacjami online i powiadomieniami.</p>
+                            </div>
+                        </div>
+                        <div class="extra-feature">
+                            <img src="https://img.icons8.com/ios-filled/120/2d7a4b/gift.png" alt="Oferty specjalne">
+                            <div>
+                                <strong>Oferty i wydarzenia</strong>
+                                <p>Otrzymuj powiadomienia o promocjach i specjalnych wydarzeniach w restauracjach.</p>
+                            </div>
+                        </div>
+                        <div class="extra-feature">
+                            <img src="https://img.icons8.com/ios-filled/120/2d7a4b/clock--v1.png" alt="Szybka rezerwacja">
+                            <div>
+                                <strong>Błyskawiczna rezerwacja</strong>
+                                <p>Rezerwujesz stolik online w kilka sekund, bez dzwonienia i oczekiwania.</p>
+                            </div>
+                        </div>
+                    </div>
+                    </div>
+                </div>
+                <div class="newsletter-box">
+                    <h4>Zapisz się do newslettera</h4>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Twój e-mail" required>
+                        <button type="submit">Zapisz się</button>
+                    </form>
+                    <p class="newsletter-info">Otrzymuj informacje o nowych restauracjach i promocjach!</p>
+                </div>
+            </div>
+        </section>
+        <section class="reviews">
+            <div class="container">
+                <h3>Opinie gości</h3>
+                <div class="review-cards" id="guest-reviews">
+                    <div class="loading-text" style="color:#888;text-align:center;padding:8px 0;">Ładowanie losowych opinii...</div>
+                </div>
+            </div>
+        </section>
+      
+    </main>
+    <footer>
+        <div class="container footer-flex">
+            <a href="#" class="logo" style="display:flex;align-items:center;gap:10px;margin-right:32px;">
+                <img src="screens/ResBookLogo.png" alt="ResBook Logo" height="36" style="height:36px;width:auto;max-width:140px;object-fit:contain;vertical-align:middle;">
+            </a>
+            <div class="footer-links">
+                <a href="#" class="footer-link" data-modal="regulamin">Regulamin</a>
+                <a href="#" class="footer-link" data-modal="polityka">Polityka prywatności</a>
+                                <a href="kontakt.html" class="footer-link">Kontakt</a>
+                <div id="contact-modal-content" style="display:none;">
+                  <h3 style="margin-top:0;">Kontakt z nami</h3>
+                                    <p>Masz pytania lub sugestie? Wyślij wiadomość przez formularz.</p>
+                                    <p style="margin-top:-6px;color:#666;font-size:0.96rem;">Imię i nazwisko oraz e-mail są pobierane z aktualnie zalogowanego konta.</p>
+                  <form id="contact-form" style="display:flex;flex-direction:column;gap:16px;max-width:420px;margin:18px auto 0 auto;">
+                                        <input type="text" name="name" placeholder="Imię i nazwisko" required readonly style="padding:12px 16px;font-size:1.08rem;border-radius:8px;border:1px solid #d1d5db;background:#f7f7f7;">
+                                        <input type="email" name="email" placeholder="Twój e-mail" required readonly style="padding:12px 16px;font-size:1.08rem;border-radius:8px;border:1px solid #d1d5db;background:#f7f7f7;">
+                    <textarea name="message" placeholder="Wiadomość" rows="4" required style="padding:12px 16px;font-size:1.08rem;border-radius:8px;border:1px solid #d1d5db;"></textarea>
+                    <button type="submit" style="background:linear-gradient(90deg,#2d7a4b 0%,#6ec6a6 100%);color:#fff;font-weight:700;padding:14px 0;border-radius:8px;font-size:1.12rem;box-shadow:0 2px 8px rgba(0,0,0,0.10);transition:background .18s;">Wyślij wiadomość</button>
+                  </form>
+                                    <div id="contact-success" style="display:none;color:#2d7a4b;font-weight:600;margin-top:16px;text-align:center;">Dziękujemy! Twoja wiadomość została zapisana.</div>
+                  <div style="margin-top:18px;text-align:center;">
+                    <a href="https://www.facebook.com/" target="_blank" style="margin:0 8px;display:inline-block;"><img src="https://img.icons8.com/ios-filled/32/2d7a4b/facebook-new.png" alt="Facebook"></a>
+                    <a href="https://www.instagram.com/" target="_blank" style="margin:0 8px;display:inline-block;"><img src="https://img.icons8.com/ios-filled/32/2d7a4b/instagram-new.png" alt="Instagram"></a>
+                  </div>
+                </div>
+            </div>
+            <p style="width:100%">&copy; 2025 ResBook Polska. Wszelkie prawa zastrzeżone.</p>
+        </div>
+    </footer>
+  
+    <div id="footer-modal" class="modal" style="z-index:2000;">
+        <div class="modal-content" style="max-width:520px;width:92vw;">
+            <span class="close-modal" id="close-footer-modal">&times;</span>
+            <div id="footer-modal-content"></div>
+        </div>
+    </div>
+    <div id="login-modal-content" style="display:none;">
+      <div style="display:flex;justify-content:center;margin-bottom:18px;">
+        <img src="screens/ResBookLogo.png" alt="ResBook Logo" height="38" style="height:38px;width:auto;max-width:120px;object-fit:contain;">
+      </div>
+      <h3 style="margin-top:0;">Logowanie</h3>
+      <form id="login-form" style="display:flex;flex-direction:column;gap:16px;max-width:340px;margin:18px auto 0 auto;">
+        <input type="email" name="email" placeholder="E-mail" required style="padding:12px 16px;font-size:1.08rem;border-radius:8px;border:1px solid #d1d5db;">
+        <input type="password" name="password" placeholder="Hasło" required style="padding:12px 16px;font-size:1.08rem;border-radius:8px;border:1px solid #d1d5db;">
+        <button type="submit" style="background:linear-gradient(90deg,#2d7a4b 0%,#6ec6a6 100%);color:#fff;font-weight:700;padding:14px 0;border-radius:8px;font-size:1.12rem;box-shadow:0 2px 8px rgba(0,0,0,0.10);transition:background .18s;">Zaloguj się</button>
+      </form>
+      
+      <div id="login-success" style="display:none;color:#2d7a4b;font-weight:600;margin-top:16px;text-align:center;">Zalogowano pomyślnie!</div>
+    </div>
+    <div id="register-modal-content" style="display:none;">
+      <div style="display:flex;justify-content:center;margin-bottom:18px;">
+        <img src="screens/ResBookLogo.png" alt="ResBook Logo" height="38" style="height:38px;width:auto;max-width:120px;object-fit:contain;">
+      </div>
+      <h3 style="margin-top:0;">Rejestracja</h3>
+      <form id="register-form" style="display:flex;flex-direction:column;gap:16px;max-width:340px;margin:18px auto 0 auto;">
+        <input type="text" name="name" placeholder="Imię i nazwisko" required style="padding:12px 16px;font-size:1.08rem;border-radius:8px;border:1px solid #d1d5db;">
+        <input type="email" name="email" placeholder="E-mail" required style="padding:12px 16px;font-size:1.08rem;border-radius:8px;border:1px solid #d1d5db;">
+                <div style="display:flex;gap:10px;align-items:center;">
+                    <select name="dial_code" aria-label="Kod kraju" style="padding:12px 12px;font-size:1.02rem;border-radius:8px;border:1px solid #d1d5db;max-width:150px;background:#fff;">
+                        <option value="+48" selected>+48 (PL)</option>
+                        <option value="+49">+49 (DE)</option>
+                        <option value="+44">+44 (UK)</option>
+                        <option value="+1">+1 (US/CA)</option>
+                        <option value="+33">+33 (FR)</option>
+                        <option value="+39">+39 (IT)</option>
+                        <option value="+34">+34 (ES)</option>
+                        <option value="+31">+31 (NL)</option>
+                        <option value="+43">+43 (AT)</option>
+                        <option value="+420">+420 (CZ)</option>
+                        <option value="+421">+421 (SK)</option>
+                    </select>
+                    <input type="tel" name="phone_national" placeholder="Telefon (np. 123456789)" inputmode="numeric" autocomplete="tel-national" required style="flex:1;padding:12px 16px;font-size:1.08rem;border-radius:8px;border:1px solid #d1d5db;">
+                </div>
+        <input type="password" name="password" placeholder="Hasło" required style="padding:12px 16px;font-size:1.08rem;border-radius:8px;border:1px solid #d1d5db;">
+        <button type="submit" style="background:linear-gradient(90deg,#2d7a4b 0%,#6ec6a6 100%);color:#fff;font-weight:700;padding:14px 0;border-radius:8px;font-size:1.12rem;box-shadow:0 2px 8px rgba(0,0,0,0.10);transition:background .18s;">Zarejestruj się</button>
+      </form>
+      
+      <div id="register-success" style="display:none;color:#2d7a4b;font-weight:600;margin-top:16px;text-align:center;">Rejestracja zakończona sukcesem!</div>
+    </div>
+    <script src="script.js"></script>
+    <script src="google-auth.js"></script>
+  </body>
+</html>

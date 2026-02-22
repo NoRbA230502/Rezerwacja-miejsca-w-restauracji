@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>O nas - ResBook</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header style="position:sticky;top:0;z-index:1000;background:rgba(255,255,255,0.98);box-shadow:0 2px 16px rgba(0,0,0,0.07);backdrop-filter:saturate(1.2) blur(2px);transition:background .18s;">
+        <div class="container header-flex" style="display:flex;align-items:center;">
+            <a href="index.html" class="logo" style="display:flex;align-items:center;gap:10px;">
+                <img src="screens/ResBookLogo.png" alt="ResBook Logo" height="44" style="height:44px;width:auto;max-width:180px;object-fit:contain;vertical-align:middle;">
+            </a>
+            <nav style="margin-left:auto;">
+                <ul style="display:flex;align-items:center;gap:16px;">
+                    <li><a href="index.html#top">Start</a></li>
+                    <li><a href="przegladaj.html">Przeglądaj restauracje</a></li>
+                    <li><a href="onas.html" class="active">O nas</a></li>
+                    <li><a href="kontakt.html">Kontakt</a></li>
+                    <li><button id="theme-toggle" type="button" class="theme-toggle" aria-pressed="false">Ciemny</button></li>
+                    <li><a href="#" class="login-btn modal-trigger" data-modal="login" style="color:#fff;font-weight:700;background:#1e7e34;padding:7px 22px;border-radius:22px;box-shadow:0 2px 8px rgba(30,126,52,0.13);margin-left:8px;transition:background .18s;">Zaloguj się</a></li>
+                    <li><a href="#" class="register-btn modal-trigger" data-modal="register" style="color:#fff;font-weight:700;background:#2d7a4b;padding:7px 22px;border-radius:22px;box-shadow:0 2px 8px rgba(45,122,75,0.13);margin-left:8px;transition:background .18s;">Zarejestruj się</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <main>
+        <div class="marquee-bar">
+            <div class="marquee-content">
+            Nowość: ResBook obsługuje już ponad 1000 restauracji w Polsce! | Zarezerwuj stolik online w kilka sekund | Dołącz do naszego newslettera i odbierz rabat na pierwszą rezerwację!
+            </div>
+        </div>
+        <section class="hero hero-large">
+            <div class="hero-bg">
+                <div class="container hero-content">
+                    <h2>O nas</h2>
+                    <div class="about-content about-content-large">
+                        <p class="about-lead">ResBook system rezerwacji stolików online. Naszą misją jest łączyć gości z najlepszymi restauracjami, oferując szybki i wygodny sposób na rezerwację stolika w dowolnym miejscu i czasie.</p>
+                        <div class="about-columns">
+                            <div class="about-col about-why">
+                                <h4>Dlaczego warto rezerwować z ResBook?</h4>
+                                <div class="why-features">
+                                    <div class="why-feature">
+                                        <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=200&q=80" alt="Duży wybór restauracji">
+                                        <div>
+                                            <strong>Ponad 1000 restauracji</strong>
+                                            <p>Największa baza restauracji w Polsce – zawsze znajdziesz coś dla siebie.</p>
+                                        </div>
+                                    </div>
+                                    <div class="why-feature">
+                                        <img src="https://images.unsplash.com/photo-1512918728675-ed5a9ecdebfd?auto=format&fit=crop&w=200&q=80" alt="Szybka rezerwacja">
+                                        <div>
+                                            <strong>Błyskawiczna rezerwacja</strong>
+                                            <p>Rezerwujesz stolik online w kilka sekund, bez dzwonienia i oczekiwania.</p>
+                                        </div>
+                                    </div>
+                                    <div class="why-feature">
+                                        <img src="https://images.unsplash.com/photo-1465101046530-73398c7f28ca?auto=format&fit=crop&w=200&q=80" alt="Zweryfikowane opinie">
+                                        <div>
+                                            <strong>Zweryfikowane opinie</strong>
+                                            <p>Wszystkie recenzje pochodzą od prawdziwych gości – wiesz, czego się spodziewać.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="about-col">
+                                <h4>Nasze wartości</h4>
+                                <ul class="about-list">
+                                    <li>🤝 Zaufanie i transparentność</li>
+                                    <li>🌱 Wspieranie lokalnych biznesów</li>
+                                    <li>💡 Innowacyjność i rozwój</li>
+                                    <li>⭐ Najwyższa jakość obsługi</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <p class="about-cta">Dołącz do zadowolonych gości i odkryj nowe kulinarne doświadczenia z ResBook!</p>
+
+                        <section class="about-extras" aria-label="Jak działa ResBook">
+                            <h4 class="about-extras__title">Jak działa ResBook?</h4>
+                            <div class="about-steps">
+                                <div class="about-step">
+                                    <div class="about-step__num">1</div>
+                                    <div class="about-step__body">
+                                        <div class="about-step__title">Wyszukaj</div>
+                                        <div class="about-step__desc">Wybierz miasto, typ kuchni lub nazwę lokalu.</div>
+                                    </div>
+                                </div>
+                                <div class="about-step">
+                                    <div class="about-step__num">2</div>
+                                    <div class="about-step__body">
+                                        <div class="about-step__title">Porównaj</div>
+                                        <div class="about-step__desc">Sprawdź ocenę, cenę, zdjęcia i opinie gości.</div>
+                                    </div>
+                                </div>
+                                <div class="about-step">
+                                    <div class="about-step__num">3</div>
+                                    <div class="about-step__body">
+                                        <div class="about-step__title">Zarezerwuj</div>
+                                        <div class="about-step__desc">Zapisz rezerwację w kilka sekund — bez dzwonienia.</div>
+                                    </div>
+                                </div>
+                                <div class="about-step">
+                                    <div class="about-step__num">4</div>
+                                    <div class="about-step__body">
+                                        <div class="about-step__title">Wróć łatwiej</div>
+                                        <div class="about-step__desc">Historia i ulubione pomagają szybciej wybierać następnym razem.</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="about-kpis" aria-label="Najważniejsze informacje">
+                                <div class="about-kpi">
+                                    <div class="about-kpi__value">1000+</div>
+                                    <div class="about-kpi__label">restauracji</div>
+                                    <div class="about-kpi__desc">Szeroki wybór lokali w wielu miastach.</div>
+                                </div>
+                                <div class="about-kpi">
+                                    <div class="about-kpi__value">24/7</div>
+                                    <div class="about-kpi__label">rezerwacje online</div>
+                                    <div class="about-kpi__desc">Rezerwuj kiedy chcesz — bez telefonów.</div>
+                                </div>
+                                <div class="about-kpi">
+                                    <div class="about-kpi__value">Prosto</div>
+                                    <div class="about-kpi__label">i czytelnie</div>
+                                    <div class="about-kpi__desc">Wszystko w jednym miejscu: konto, rezerwacje, ulubione.</div>
+                                </div>
+                            </div>
+                        </section>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <div class="container footer-flex">
+            <a href="index.html" class="logo" style="display:flex;align-items:center;gap:10px;margin-right:32px;">
+                <img src="screens/ResBookLogo.png" alt="ResBook Logo" height="36" style="height:36px;width:auto;max-width:140px;object-fit:contain;vertical-align:middle;">
+            </a>
+            <div class="footer-links">
+                <a href="#" class="footer-link" data-modal="regulamin">Regulamin</a>
+                <a href="#" class="footer-link" data-modal="polityka">Polityka prywatności</a>
+                <a href="kontakt.html" class="footer-link">Kontakt</a>
+
+                <div id="regulamin-modal-content" style="display:none;">
+                    <h3 style="margin-top:0;">Regulamin ResBook</h3>
+                    <p><strong>1. Postanowienia ogólne</strong><br>
+                    ResBook to serwis umożliwiający przeglądanie restauracji oraz inicjowanie rezerwacji. Korzystając z serwisu, akceptujesz niniejszy regulamin.</p>
+                    <p><strong>2. Konto użytkownika</strong><br>
+                    Użytkownik odpowiada za poprawność danych oraz bezpieczeństwo hasła. Zabronione jest korzystanie z konta osoby trzeciej bez upoważnienia.</p>
+                    <p><strong>3. Rezerwacje</strong><br>
+                    Serwis może przekazywać informacje o restauracjach i dostępności, ale ostateczne potwierdzenie zależy od restauracji. ResBook nie gwarantuje dostępności stolików.</p>
+                    <p><strong>4. Treści i opinie</strong><br>
+                    Opinie wyświetlane w serwisie mogą pochodzić z Google. ResBook nie odpowiada za ich treść.</p>
+                    <p><strong>5. Postanowienia końcowe</strong><br>
+                    Regulamin może ulec zmianie. Aktualna wersja jest dostępna w serwisie.</p>
+                </div>
+                <div id="polityka-modal-content" style="display:none;">
+                    <h3 style="margin-top:0;">Polityka prywatności</h3>
+                    <p><strong>1. Dane</strong><br>
+                    Przetwarzamy dane podane przy rejestracji (np. imię, e-mail) w celu obsługi konta i funkcji serwisu.</p>
+                    <p><strong>2. Cookies</strong><br>
+                    Serwis wykorzystuje cookies m.in. do utrzymania sesji logowania.</p>
+                    <p><strong>3. Newsletter</strong><br>
+                    Zapis do newslettera jest dobrowolny i może być wycofany w dowolnym momencie.</p>
+                    <p><strong>4. Kontakt</strong><br>
+                    W sprawach dotyczących danych skontaktuj się z nami przez zakładkę Kontakt.</p>
+                </div>
+            </div>
+            <p style="width:100%">&copy; 2025 ResBook Polska. Wszelkie prawa zastrzeżone.</p>
+        </div>
+    </footer>
+
+
+    <div id="footer-modal" class="modal" style="z-index:2000;">
+        <div class="modal-content" style="max-width:520px;width:92vw;">
+            <span class="close-modal" id="close-footer-modal">&times;</span>
+            <div id="footer-modal-content"></div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+    <script src="google-auth.js"></script>
+</body>
+</html>

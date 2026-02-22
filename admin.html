@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ResBook — Panel Administratora</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <main class="admin-page">
+    <div class="admin-page__header">
+      <div class="admin-page__title">
+        <div class="admin-page__badge">ResBook</div>
+        <h1>Panel Administratora</h1>
+      </div>
+      <div class="admin-page__actions">
+        <a href="/" class="admin-page__btn admin-page__btn--ghost" aria-label="Wróć do strony głównej">← Strona główna</a>
+        <span id="admin-page-who" class="admin-page__who">Sprawdzanie uprawnień…</span>
+        <button id="admin-page-refresh" type="button" class="admin-page__btn">Odśwież</button>
+      </div>
+    </div>
+
+    <div id="admin-page-msg" class="admin-page__msg"></div>
+
+    <section class="admin-tabs-shell" aria-label="Opcje administratora">
+      <div class="admin-tablist" role="tablist" aria-label="Opcje administratora">
+        <button type="button" class="admin-tab-btn" role="tab" aria-selected="true" aria-controls="admin-tab-overview" data-admin-tab="overview">Podsumowanie</button>
+        <button type="button" class="admin-tab-btn" role="tab" aria-selected="false" aria-controls="admin-tab-users" data-admin-tab="users">Użytkownicy</button>
+        <button type="button" class="admin-tab-btn" role="tab" aria-selected="false" aria-controls="admin-tab-stats" data-admin-tab="stats">Statystyki wyszukiwań</button>
+        <button type="button" class="admin-tab-btn" role="tab" aria-selected="false" aria-controls="admin-tab-recent" data-admin-tab="recent">Ostatnie wyszukiwania</button>
+        <button type="button" class="admin-tab-btn" role="tab" aria-selected="false" aria-controls="admin-tab-reservations" data-admin-tab="reservations">Rezerwacje</button>
+        <button type="button" class="admin-tab-btn" role="tab" aria-selected="false" aria-controls="admin-tab-favorites" data-admin-tab="favorites">Top ulubione</button>
+        <button type="button" class="admin-tab-btn" role="tab" aria-selected="false" aria-controls="admin-tab-newsletter" data-admin-tab="newsletter">Newsletter</button>
+        <button type="button" class="admin-tab-btn" role="tab" aria-selected="false" aria-controls="admin-tab-messages" data-admin-tab="messages">Wiadomości</button>
+      </div>
+
+      <div class="admin-tabpanes">
+        <div id="admin-tab-overview" class="admin-tab-panel is-active is-visible" role="tabpanel" data-admin-panel="overview">
+          <div class="admin-grid admin-grid-3" style="display:grid;gap:10px;">
+            <div class="admin-card" style="background:#fff;border:1px solid #eee;border-radius:12px;padding:10px 12px;">
+              <div style="color:#666;font-weight:800;">Użytkownicy</div>
+              <div id="admin-users-count" style="font-weight:900;font-size:1.2rem;color:#2d7a4b;">—</div>
+            </div>
+            <div class="admin-card" style="background:#fff;border:1px solid #eee;border-radius:12px;padding:10px 12px;">
+              <div style="color:#666;font-weight:800;">Rezerwacje (aktywne)</div>
+              <div id="admin-reservations-active" style="font-weight:900;font-size:1.2rem;color:#2d7a4b;">—</div>
+            </div>
+            <div class="admin-card" style="background:#fff;border:1px solid #eee;border-radius:12px;padding:10px 12px;">
+              <div style="color:#666;font-weight:800;">Wyszukiwania (ostatnie dni)</div>
+              <div id="admin-searches-recent" style="font-weight:900;font-size:1.2rem;color:#2d7a4b;">—</div>
+            </div>
+          </div>
+        </div>
+
+        <div id="admin-tab-users" class="admin-tab-panel" role="tabpanel" data-admin-panel="users">
+          <div class="admin-card" style="background:#fff;border:1px solid #eee;border-radius:12px;padding:12px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
+              <div style="font-weight:900;color:#2d7a4b;">Lista użytkowników</div>
+              <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+                <input id="admin-users-search" type="text" placeholder="Szukaj: email / nazwisko / telefon" style="padding:10px;border-radius:12px;border:1px solid #d1d5db;min-width:260px;max-width:420px;width:42vw;" />
+                <button id="admin-users-search-btn" type="button" class="admin-page__btn">Szukaj</button>
+              </div>
+            </div>
+            <div id="admin-users" style="color:#555;font-weight:700;">Ładowanie...</div>
+          </div>
+        </div>
+
+        <div id="admin-tab-stats" class="admin-tab-panel" role="tabpanel" data-admin-panel="stats">
+          <div class="admin-card" style="background:#fff;border:1px solid #eee;border-radius:12px;padding:12px;">
+            <div style="font-weight:900;color:#2d7a4b;margin-bottom:8px;">Statystyki wyszukiwań</div>
+            <div id="admin-search-stats" style="color:#555;font-weight:700;">Ładowanie...</div>
+          </div>
+        </div>
+
+        <div id="admin-tab-recent" class="admin-tab-panel" role="tabpanel" data-admin-panel="recent">
+          <div class="admin-card" style="background:#fff;border:1px solid #eee;border-radius:12px;padding:12px;">
+            <div style="font-weight:900;color:#2d7a4b;margin-bottom:8px;">Ostatnie wyszukiwania</div>
+            <div id="admin-search-recent" style="color:#555;font-weight:700;">Ładowanie...</div>
+          </div>
+        </div>
+
+        <div id="admin-tab-reservations" class="admin-tab-panel" role="tabpanel" data-admin-panel="reservations">
+          <div class="admin-card" style="background:#fff;border:1px solid #eee;border-radius:12px;padding:12px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;">
+              <div style="font-weight:900;color:#2d7a4b;">Rezerwacje (kto gdzie)</div>
+              <div style="color:#666;font-weight:800;font-size:0.92rem;">Kliknij „Anuluj”, aby oznaczyć jako cancelled</div>
+            </div>
+            <div id="admin-reservations" style="color:#555;font-weight:700;">Ładowanie...</div>
+          </div>
+        </div>
+
+        <div id="admin-tab-favorites" class="admin-tab-panel" role="tabpanel" data-admin-panel="favorites">
+          <div class="admin-card" style="background:#fff;border:1px solid #eee;border-radius:12px;padding:12px;">
+            <div style="font-weight:900;color:#2d7a4b;margin-bottom:8px;">Top ulubione</div>
+            <div id="admin-favorites" style="color:#555;font-weight:700;">Ładowanie...</div>
+          </div>
+        </div>
+
+        <div id="admin-tab-newsletter" class="admin-tab-panel" role="tabpanel" data-admin-panel="newsletter">
+          <div class="admin-card" style="background:#fff;border:1px solid #eee;border-radius:12px;padding:12px;">
+            <div style="font-weight:900;color:#2d7a4b;margin-bottom:8px;">Newsletter</div>
+            <div id="admin-newsletter" style="color:#555;font-weight:700;">Ładowanie...</div>
+          </div>
+        </div>
+
+        <div id="admin-tab-messages" class="admin-tab-panel" role="tabpanel" data-admin-panel="messages">
+          <div class="admin-card" style="background:#fff;border:1px solid #eee;border-radius:12px;padding:12px;">
+            <div style="font-weight:900;color:#2d7a4b;margin-bottom:8px;">Wiadomości z Kontakt</div>
+            <div id="admin-messages" style="color:#555;font-weight:700;">Ładowanie...</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/admin-panel.js"></script>
+</body>
+</html>

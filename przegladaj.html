@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Przeglądaj restauracje - ResBook</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+      .browse-layout { display: flex; gap: 36px; max-width: 1200px; margin: 0 auto; padding: 48px 0 64px 0; }
+      .browse-filters { min-width: 260px; background: #f7f7f7; border-radius: 16px; box-shadow: 0 6px 26px rgba(0,0,0,0.06); padding: 32px 24px; height: fit-content; border: 1px solid rgba(0,0,0,0.06); }
+      .browse-filters h4 { margin-top: 0; color: #2d7a4b; font-size: 1.18rem; margin-bottom: 18px; }
+      .filter-group { margin-bottom: 22px; }
+      .filter-group label { display: flex; align-items: center; gap: 10px; font-size: 1.06rem; margin-bottom: 8px; cursor: pointer; }
+      .browse-list { flex: 1; display: flex; flex-direction: column; gap: 22px; }
+      .browse-restaurant { display: flex; gap: 22px; background: rgba(255,255,255,0.98); border-radius: 16px; box-shadow: 0 10px 34px rgba(0,0,0,0.06); padding: 22px 24px; align-items: center; transition: box-shadow .18s, transform .16s, border-color .18s; border: 1px solid rgba(0,0,0,0.06); }
+      .browse-restaurant:hover { box-shadow: 0 14px 44px rgba(45,122,75,0.10); transform: translateY(-2px); border-color: rgba(45,122,75,0.16); }
+      .browse-restaurant img { width: 124px; height: 124px; object-fit: cover; border-radius: 14px; box-shadow: 0 10px 24px rgba(0,0,0,0.08); }
+      .browse-restaurant .info { flex: 1; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; }
+      .browse-restaurant .info h5 { margin: 0 0 6px 0; font-size: 1.26rem; color: #2d7a4b; letter-spacing: -0.2px; display:-webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow:hidden; }
+      .browse-restaurant .info .meta { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-top: 8px; }
+      .browse-restaurant .info .meta { justify-content:center; }
+      .browse-restaurant .info .type { color: #2d7a4b; font-weight: 800; font-size: 0.98rem; background: rgba(45,122,75,0.08); border: 1px solid rgba(45,122,75,0.14); padding: 5px 10px; border-radius: 999px; }
+      .browse-restaurant .info .city { color: #666; font-size: 0.98rem; font-weight: 800; }
+      .browse-restaurant .info .rating { display:inline-flex; align-items:center; gap:8px; font-weight: 900; font-size: 0.96rem; color:#2d7a4b; background: rgba(110,198,166,0.16); border: 1px solid rgba(110,198,166,0.28); padding: 5px 10px; border-radius: 999px; }
+      .browse-restaurant .info .rating .star { display:inline-block; transform-origin: 50% 55%; animation: browseStarTwinkle 1.9s ease-in-out infinite; }
+      @keyframes browseStarTwinkle { 0% { transform: rotate(0deg) scale(1); } 45% { transform: rotate(-10deg) scale(1.08); } 70% { transform: rotate(10deg) scale(1.12); } 100% { transform: rotate(0deg) scale(1); } }
+      @media (prefers-reduced-motion: reduce) { .browse-restaurant .info .rating .star { animation: none; } }
+      .browse-restaurant .info .desc { margin: 10px 0 0 0; color: #444; font-size: 1.01rem; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+      .browse-restaurant .info .actions { display:flex; gap:10px; flex-wrap:wrap; margin-top:12px; justify-content:center; }
+      .browse-restaurant .info .browse-details-btn { padding: 10px 18px; background: #2d7a4b; color:#fff; border:none; border-radius: 12px; font-size: 0.98rem; font-weight: 800; cursor:pointer; box-shadow: 0 8px 20px rgba(45,122,75,0.18); transition: transform .14s, box-shadow .14s; }
+      .browse-restaurant .info .browse-details-btn:hover { transform: translateY(-1px); box-shadow: 0 12px 26px rgba(45,122,75,0.22); }
+      .browse-restaurant .info .browse-details-btn:active { transform: translateY(0); }
+      @media (max-width: 900px) { .browse-layout { flex-direction: column; gap: 24px; } .browse-filters { width: 100%; min-width: 0; } }
+      @media (max-width: 520px) { .browse-restaurant { padding: 18px 16px; } .browse-restaurant img { width: 104px; height: 104px; } }
+    </style>
+</head>
+<body class="browse-page">
+    <header style="position:sticky;top:0;z-index:1000;background:rgba(255,255,255,0.98);box-shadow:0 2px 16px rgba(0,0,0,0.07);backdrop-filter:saturate(1.2) blur(2px);transition:background .18s;">
+        <div class="container header-flex" style="display:flex;align-items:center;">
+            <a href="index.html" class="logo" style="display:flex;align-items:center;gap:10px;">
+                <img src="screens/ResBookLogo.png" alt="ResBook Logo" height="44" style="height:44px;width:auto;max-width:180px;object-fit:contain;vertical-align:middle;">
+            </a>
+            <nav style="margin-left:auto;">
+                <ul style="display:flex;align-items:center;gap:16px;">
+                    <li><a href="index.html#top">Start</a></li>
+                    <li><a href="przegladaj.html" class="active">Przeglądaj restauracje</a></li>
+                    <li><a href="onas.html">O nas</a></li>
+                    <li><a href="kontakt.html">Kontakt</a></li>
+                    <li><button id="theme-toggle" type="button" class="theme-toggle" aria-pressed="false">Ciemny</button></li>
+                    <li><a href="#" class="login-btn modal-trigger" data-modal="login" style="color:#fff;font-weight:700;background:#1e7e34;padding:7px 22px;border-radius:22px;box-shadow:0 2px 8px rgba(30,126,52,0.13);margin-left:8px;transition:background .18s;">Zaloguj się</a></li>
+                    <li><a href="#" class="register-btn modal-trigger" data-modal="register" style="color:#fff;font-weight:700;background:#2d7a4b;padding:7px 22px;border-radius:22px;box-shadow:0 2px 8px rgba(45,122,75,0.13);margin-left:8px;transition:background .18s;">Zarejestruj się</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <div class="marquee-bar">
+        <div class="marquee-content">
+            Nowość: ResBook obsługuje już ponad 1000 restauracji w Polsce! | Zarezerwuj stolik online w kilka sekund | Dołącz do naszego newslettera i odbierz rabat na pierwszą rezerwację!
+        </div>
+    </div>
+    <main>
+      <div class="browse-layout">
+        <aside class="browse-filters">
+          <h4>Filtruj i wyszukuj</h4>
+          <div class="filter-group">
+            <strong style="font-size:1.07rem;">Wyszukaj restauracje</strong><br>
+            <input type="text" id="browse-search-query" placeholder="Np. pizza Warszawa, sushi Kraków..." style="width:100%;padding:10px 12px;border-radius:8px;border:1px solid #d1d5db;font-size:1.02rem;">
+          </div>
+          <div class="filter-group">
+            <strong style="font-size:1.07rem;">lub osobno:</strong><br>
+            <input type="text" id="browse-name" placeholder="Nazwa restauracji (opcjonalna)" style="width:100%;padding:8px 10px;border-radius:8px;border:1px solid #d1d5db;font-size:0.98rem;margin-bottom:8px;">
+            <input type="text" id="browse-city" placeholder="Miasto (opcjonalne)" style="width:100%;padding:8px 10px;border-radius:8px;border:1px solid #d1d5db;font-size:0.98rem;">
+          </div>
+          <div class="filter-group">
+            <strong style="font-size:1.07rem;">Najbliżej ulicy</strong><br>
+            <input type="text" id="browse-street" placeholder="Ulica i numer (np. Nowy Świat 1)" style="width:100%;padding:8px 10px;border-radius:8px;border:1px solid #d1d5db;font-size:0.98rem;">
+            <div style="margin-top:6px;color:#666;font-size:0.92rem;line-height:1.25;">Podaj też miasto wyżej — pokażemy najbliższe restauracje.</div>
+          </div>
+          <div class="filter-group">
+            <strong style="font-size:1.07rem;">Maksymalny promień</strong><br>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:6px;">
+              <div id="browse-radius-label" style="font-weight:900;color:#2d7a4b;">3.0 km</div>
+              <div style="color:#666;font-size:0.92rem;">(dla „ulica” i „w pobliżu mnie”)</div>
+            </div>
+            <input id="browse-radius" type="range" min="500" max="5000" step="250" value="3000" style="width:100%;margin-top:10px;">
+            <div style="margin-top:6px;color:#666;font-size:0.92rem;line-height:1.25;">Im mniejszy promień, tym bliższe wyniki (może być ich mniej).</div>
+          </div>
+          <div class="filter-group">
+            <strong style="font-size:1.07rem;">Typ kuchni</strong><br>
+            <select id="browse-type" style="width:100%;padding:8px 10px;border-radius:8px;border:1px solid #d1d5db;font-size:0.98rem;">
+              <option value="">Dowolny</option>
+              <option value="wegetariańska">Wegetariańska</option>
+              <option value="włoska">Włoska</option>
+              <option value="azjatycka">Azjatycka</option>
+              <option value="francuska">Francuska</option>
+              <option value="grecka">Grecka</option>
+              <option value="grill">Steki i grill</option>
+              <option value="ryby">Ryby i owoce morza</option>
+              <option value="fusion">Fusion</option>
+              <option value="polska">Polska tradycyjna</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <strong style="font-size:1.07rem;">Inne</strong><br>
+            <label style="display:flex;align-items:center;gap:8px;"><input type="checkbox" id="browse-open-now"> Tylko otwarte teraz</label>
+            <label style="display:flex;align-items:center;gap:8px;margin-top:8px;"><input type="checkbox" id="browse-only-favorites"> Tylko ulubione</label>
+            <label style="display:flex;flex-direction:column;font-size:0.96rem;margin-top:8px;gap:4px;">
+              Minimalna ocena
+              <select id="browse-rating-min" style="padding:6px 8px;border-radius:8px;border:1px solid #d1d5db;font-size:0.95rem;">
+                <option value="0">Dowolna</option>
+                <option value="3">3.0+</option>
+                <option value="4">4.0+</option>
+                <option value="4.5">4.5+</option>
+              </select>
+            </label>
+          </div>
+          <button id="browse-search-btn" style="margin-top:8px;width:100%;padding:10px 0;background:#2d7a4b;color:#fff;border:none;border-radius:8px;font-weight:700;font-size:1.02rem;cursor:pointer;">Wyszukaj</button>
+          <button id="browse-nearby-btn" type="button" style="margin-top:10px;width:100%;padding:10px 0;background:#fff;color:#2d7a4b;border:1.5px solid #2d7a4b;border-radius:8px;font-weight:700;font-size:1.02rem;cursor:pointer;">W pobliżu mnie</button>
+          <div style="margin-top:6px;color:#666;font-size:0.92rem;line-height:1.25;">Wymaga zgody na lokalizację (działa na localhost).</div>
+          <button id="browse-reset-btn" type="button" style="margin-top:10px;width:100%;padding:10px 0;background:#fff;color:#2d7a4b;border:1.5px solid #2d7a4b;border-radius:8px;font-weight:700;font-size:1.02rem;cursor:pointer;">Resetuj filtry</button>
+        </aside>
+        <section class="browse-list" id="browse-list">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px;">
+            <h3 style="margin:0;color:#2d7a4b;">Przeglądaj restauracje</h3>
+            <span id="browse-count" style="font-size:0.98rem;color:#555;">Brak wyników</span>
+          </div>
+          <div id="browse-shortcuts" style="display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:-6px 0 14px 0;">
+            <span style="color:#666;font-size:0.92rem;font-weight:700;">Skróty:</span>
+            <button type="button" id="browse-shortcut-nearby" style="padding:6px 10px;border-radius:999px;background:#fff;color:#2d7a4b;border:1.5px solid #2d7a4b;font-weight:900;font-size:0.92rem;cursor:pointer;">Najbliżej mnie</button>
+            <button type="button" id="browse-shortcut-street" style="padding:6px 10px;border-radius:999px;background:#fff;color:#2d7a4b;border:1.5px solid #2d7a4b;font-weight:900;font-size:0.92rem;cursor:pointer;">Najbliżej ulicy</button>
+            <button type="button" id="browse-shortcut-favs" style="padding:6px 10px;border-radius:999px;background:#fff;color:#2d7a4b;border:1.5px solid #2d7a4b;font-weight:900;font-size:0.92rem;cursor:pointer;">Ulubione</button>
+            <button type="button" id="browse-shortcut-last" style="padding:6px 10px;border-radius:999px;background:#fff;color:#2d7a4b;border:1.5px solid #2d7a4b;font-weight:900;font-size:0.92rem;cursor:pointer;">Ostatnie</button>
+          </div>
+          <div id="browse-results">
+            <div style="color:#888;text-align:center;padding:32px 0;">Użyj filtrów po lewej i kliknij „Wyszukaj”, aby zobaczyć restauracje.</div>
+          </div>
+          <div id="browse-load-more" style="display:none;margin-top:14px;">
+            <button id="browse-load-more-btn" type="button" style="width:100%;padding:10px 0;background:#fff;color:#2d7a4b;border:1.5px solid #2d7a4b;border-radius:12px;font-weight:900;font-size:1.02rem;cursor:pointer;">Pokaż kolejne 12</button>
+            <div id="browse-load-more-hint" style="margin-top:6px;color:#666;font-size:0.92rem;line-height:1.25;text-align:center;">Bez zwiększania promienia.</div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <div id="restaurant-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div id="modal-details"></div>
+        </div>
+    </div>
+    <footer>
+        <div class="container footer-flex">
+            <a href="index.html" class="logo" style="display:flex;align-items:center;gap:10px;margin-right:32px;">
+                <img src="screens/ResBookLogo.png" alt="ResBook Logo" height="36" style="height:36px;width:auto;max-width:140px;object-fit:contain;vertical-align:middle;">
+            </a>
+            <div class="footer-links">
+                <a href="#" class="footer-link" data-modal="regulamin">Regulamin</a>
+                <a href="#" class="footer-link" data-modal="polityka">Polityka prywatności</a>
+              <a href="kontakt.html" class="footer-link">Kontakt</a>
+
+              <div id="regulamin-modal-content" style="display:none;">
+                <h3 style="margin-top:0;">Regulamin ResBook</h3>
+                <p><strong>1. Postanowienia ogólne</strong><br>
+                ResBook to serwis umożliwiający przeglądanie restauracji oraz inicjowanie rezerwacji. Korzystając z serwisu, akceptujesz niniejszy regulamin.</p>
+                <p><strong>2. Konto użytkownika</strong><br>
+                Użytkownik odpowiada za poprawność danych oraz bezpieczeństwo hasła. Zabronione jest korzystanie z konta osoby trzeciej bez upoważnienia.</p>
+                <p><strong>3. Rezerwacje</strong><br>
+                Serwis może przekazywać informacje o restauracjach i dostępności, ale ostateczne potwierdzenie zależy od restauracji. ResBook nie gwarantuje dostępności stolików.</p>
+                <p><strong>4. Treści i opinie</strong><br>
+                Opinie wyświetlane w serwisie mogą pochodzić z Google. ResBook nie odpowiada za ich treść.</p>
+                <p><strong>5. Postanowienia końcowe</strong><br>
+                Regulamin może ulec zmianie. Aktualna wersja jest dostępna w serwisie.</p>
+              </div>
+              <div id="polityka-modal-content" style="display:none;">
+                <h3 style="margin-top:0;">Polityka prywatności</h3>
+                <p><strong>1. Dane</strong><br>
+                Przetwarzamy dane podane przy rejestracji (np. imię, e-mail) w celu obsługi konta i funkcji serwisu.</p>
+                <p><strong>2. Cookies</strong><br>
+                Serwis wykorzystuje cookies m.in. do utrzymania sesji logowania.</p>
+                <p><strong>3. Newsletter</strong><br>
+                Zapis do newslettera jest dobrowolny i może być wycofany w dowolnym momencie.</p>
+                <p><strong>4. Kontakt</strong><br>
+                W sprawach dotyczących danych skontaktuj się z nami przez zakładkę Kontakt.</p>
+              </div>
+            </div>
+            <p style="width:100%">&copy; 2025 ResBook Polska. Wszelkie prawa zastrzeżone.</p>
+        </div>
+    </footer>
+    <div id="footer-modal" class="modal" style="z-index:2000;">
+        <div class="modal-content" style="max-width:520px;width:92vw;">
+            <span class="close-modal" id="close-footer-modal">&times;</span>
+            <div id="footer-modal-content"></div>
+        </div>
+    </div>
+    <div id="login-modal-content" style="display:none;">
+      <div style="display:flex;justify-content:center;margin-bottom:18px;">
+        <img src="screens/ResBookLogo.png" alt="ResBook Logo" height="38" style="height:38px;width:auto;max-width:120px;object-fit:contain;">
+      </div>
+      <h3 style="margin-top:0;">Logowanie</h3>
+      <form id="login-form" style="display:flex;flex-direction:column;gap:16px;max-width:340px;margin:18px auto 0 auto;">
+        <input type="email" name="email" placeholder="E-mail" required style="padding:12px 16px;font-size:1.08rem;border-radius:8px;border:1px solid #d1d5db;">
+        <input type="password" name="password" placeholder="Hasło" required style="padding:12px 16px;font-size:1.08rem;border-radius:8px;border:1px solid #d1d5db;">
+        <button type="submit" style="background:linear-gradient(90deg,#2d7a4b 0%,#6ec6a6 100%);color:#fff;font-weight:700;padding:14px 0;border-radius:8px;font-size:1.12rem;box-shadow:0 2px 8px rgba(0,0,0,0.10);transition:background .18s;">Zaloguj się</button>
+      </form>
+      
+      <div id="login-success" style="display:none;color:#2d7a4b;font-weight:600;margin-top:16px;text-align:center;">Zalogowano pomyślnie!</div>
+    </div>
+    <div id="register-modal-content" style="display:none;">
+      <div style="display:flex;justify-content:center;margin-bottom:18px;">
+        <img src="screens/ResBookLogo.png" alt="ResBook Logo" height="38" style="height:38px;width:auto;max-width:120px;object-fit:contain;">
+      </div>
+      <h3 style="margin-top:0;">Rejestracja</h3>
+      <form id="register-form" style="display:flex;flex-direction:column;gap:16px;max-width:340px;margin:18px auto 0 auto;">
+        <input type="text" name="name" placeholder="Imię i nazwisko" required style="padding:12px 16px;font-size:1.08rem;border-radius:8px;border:1px solid #d1d5db;">
+        <input type="email" name="email" placeholder="E-mail" required style="padding:12px 16px;font-size:1.08rem;border-radius:8px;border:1px solid #d1d5db;">
+        <div style="display:flex;gap:10px;align-items:center;">
+          <select name="dial_code" aria-label="Kod kraju" style="padding:12px 12px;font-size:1.02rem;border-radius:8px;border:1px solid #d1d5db;max-width:150px;background:#fff;">
+            <option value="+48" selected>+48 (PL)</option>
+            <option value="+49">+49 (DE)</option>
+            <option value="+44">+44 (UK)</option>
+            <option value="+1">+1 (US/CA)</option>
+            <option value="+33">+33 (FR)</option>
+            <option value="+39">+39 (IT)</option>
+            <option value="+34">+34 (ES)</option>
+            <option value="+31">+31 (NL)</option>
+            <option value="+43">+43 (AT)</option>
+            <option value="+420">+420 (CZ)</option>
+            <option value="+421">+421 (SK)</option>
+          </select>
+          <input type="tel" name="phone_national" placeholder="Telefon (np. 123456789)" inputmode="numeric" autocomplete="tel-national" required style="flex:1;padding:12px 16px;font-size:1.08rem;border-radius:8px;border:1px solid #d1d5db;">
+        </div>
+        <input type="password" name="password" placeholder="Hasło" required style="padding:12px 16px;font-size:1.08rem;border-radius:8px;border:1px solid #d1d5db;">
+        <button type="submit" style="background:linear-gradient(90deg,#2d7a4b 0%,#6ec6a6 100%);color:#fff;font-weight:700;padding:14px 0;border-radius:8px;font-size:1.12rem;box-shadow:0 2px 8px rgba(0,0,0,0.10);transition:background .18s;">Zarejestruj się</button>
+      </form>
+      
+      <div id="register-success" style="display:none;color:#2d7a4b;font-weight:600;margin-top:16px;text-align:center;">Rejestracja zakończona sukcesem!</div>
+    </div>
+    <script src="script.js?v=20260106"></script>
+    <script>
+    let browseAllRestaurants = [];
+    let browseNextPageToken = null;
+    let browsePagingContext = null;
+
+    function getBrowseUserKey() {
+      try {
+        const user = JSON.parse(localStorage.getItem('user') || 'null');
+        const email = user && user.email ? String(user.email).trim().toLowerCase() : '';
+        return email || 'guest';
+      } catch (_) {
+        return 'guest';
+      }
+    }
+
+    function getSearchHistoryStorageKey() {
+      return `resbook_search_history:${getBrowseUserKey()}`;
+    }
+
+    function readSearchHistory() {
+      try {
+        const raw = localStorage.getItem(getSearchHistoryStorageKey());
+        const arr = JSON.parse(raw || '[]');
+        return Array.isArray(arr) ? arr : [];
+      } catch (_) {
+        return [];
+      }
+    }
+
+    function writeSearchHistory(items) {
+      try {
+        localStorage.setItem(getSearchHistoryStorageKey(), JSON.stringify(items || []));
+      } catch (e) {
+        console.warn('Nie udało się zapisać historii wyszukiwań:', e);
+      }
+    }
+
+    function pushSearchHistory(item) {
+      if (!item || !item.kind) return;
+      const now = Date.now();
+      const normalized = { ...item, ts: now };
+
+      const keyParts = [normalized.kind];
+      if (normalized.kind === 'near') keyParts.push(normalized.city || '', normalized.street || '', String(normalized.radius || ''));
+      if (normalized.kind === 'nearby') keyParts.push(String(normalized.radius || ''));
+      if (normalized.kind === 'query') keyParts.push(normalized.query || '');
+      if (normalized.kind === 'namecity') keyParts.push(normalized.name || '', normalized.city || '');
+      const dedupeKey = keyParts.map(s => String(s || '').trim().toLowerCase()).join('|');
+      normalized._k = dedupeKey;
+
+      const items = readSearchHistory();
+      const filtered = items.filter(x => x && x._k !== dedupeKey);
+      filtered.unshift(normalized);
+      writeSearchHistory(filtered.slice(0, 20));
+    }
+
+    function getReportsStorageKey() {
+      return `resbook_result_reports:${getBrowseUserKey()}`;
+    }
+
+    function readReports() {
+      try {
+        const raw = localStorage.getItem(getReportsStorageKey());
+        const arr = JSON.parse(raw || '[]');
+        return Array.isArray(arr) ? arr : [];
+      } catch (_) {
+        return [];
+      }
+    }
+
+    function writeReports(items) {
+      try {
+        localStorage.setItem(getReportsStorageKey(), JSON.stringify(items || []));
+      } catch (e) {
+        console.warn('Nie udało się zapisać zgłoszenia:', e);
+      }
+    }
+
+    function pushReport(item) {
+      if (!item || !item.restaurantId) return;
+      const now = Date.now();
+      const entry = { ...item, ts: now };
+      const items = readReports();
+      items.unshift(entry);
+      writeReports(items.slice(0, 50));
+    }
+
+    function formatRadiusLabel(meters) {
+      const m = parseInt(String(meters || '0'), 10);
+      if (!m || m < 1000) return `${m || 0} m`;
+      return `${(m / 1000).toFixed(1)} km`;
+    }
+
+    function getBrowseRadiusMeters() {
+      const el = document.getElementById('browse-radius');
+      const value = el ? parseInt(String(el.value || '0'), 10) : 3000;
+      return Number.isFinite(value) && value > 0 ? value : 3000;
+    }
+
+    function updateBrowseRadiusLabel() {
+      const label = document.getElementById('browse-radius-label');
+      if (!label) return;
+      label.textContent = formatRadiusLabel(getBrowseRadiusMeters());
+    }
+
+    function setPaging(nextToken, context) {
+      browseNextPageToken = nextToken ? String(nextToken) : null;
+      browsePagingContext = context || null;
+
+      const wrap = document.getElementById('browse-load-more');
+      if (!wrap) return;
+      wrap.style.display = browseNextPageToken ? 'block' : 'none';
+    }
+
+    function mergeUniqueById(base, extra) {
+      const out = Array.isArray(base) ? base.slice() : [];
+      const seen = new Set(out.map(x => x && x.id).filter(Boolean));
+      (Array.isArray(extra) ? extra : []).forEach(r => {
+        if (!r || !r.id) return;
+        if (seen.has(r.id)) return;
+        seen.add(r.id);
+        out.push(r);
+      });
+      return out;
+    }
+
+    async function logSearchEvent(payload) {
+      try {
+        if (!payload || typeof payload !== 'object') return;
+        await fetch('/api/search/log', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+      } catch (_) {
+      }
+    }
+
+    async function loadBrowseFavorites() {
+      try {
+        const resp = await fetch('/api/favorites');
+        if (!resp.ok) {
+          return { ok: false, favorites: [] };
+        }
+        const data = await resp.json();
+        const favs = Array.isArray(data && data.favorites) ? data.favorites : [];
+        const mapped = favs.map(f => ({
+          id: f.place_id,
+          name: f.name,
+          city: f.city,
+          type: f.type,
+          rating: f.rating,
+          price_level: f.price_level,
+          image: f.image
+        })).filter(x => x && x.id);
+        browseAllRestaurants = mapped;
+        return { ok: true, favorites: mapped };
+      } catch (e) {
+        console.error('Błąd ładowania ulubionych:', e);
+        return { ok: false, favorites: [] };
+      }
+    }
+
+    async function loadBrowseRestaurants() {
+      try {
+        const searchQueryEl = document.getElementById('browse-search-query');
+        const nameEl = document.getElementById('browse-name');
+        const cityEl = document.getElementById('browse-city');
+        const streetEl = document.getElementById('browse-street');
+        
+        const searchQuery = (searchQueryEl && searchQueryEl.value) ? searchQueryEl.value.trim() : '';
+        const nameValue = (nameEl && nameEl.value) ? nameEl.value.trim() : '';
+        const cityValue = (cityEl && cityEl.value) ? cityEl.value.trim() : '';
+        const streetValue = (streetEl && streetEl.value) ? streetEl.value.trim() : '';
+
+        const radius = getBrowseRadiusMeters();
+
+        if (streetValue) {
+          if (!cityValue) {
+            browseAllRestaurants = [];
+            if (typeof showCenterNotice === 'function') {
+              showCenterNotice('Podaj miasto, aby wyszukać najbliżej ulicy.', { kind: 'info', title: 'Brak miasta', durationMs: 2400, animated: false });
+            }
+            return;
+          }
+
+          const url = `/api/restaurants/near?limit=12&maxRadius=${encodeURIComponent(String(radius))}&city=${encodeURIComponent(cityValue)}&street=${encodeURIComponent(streetValue)}`;
+          const resp = await fetch(url);
+          if (!resp.ok) throw new Error('HTTP ' + resp.status);
+          const data = await resp.json();
+          if (!data.success || !Array.isArray(data.restaurants)) {
+            browseAllRestaurants = [];
+            setPaging(null, null);
+            return;
+          }
+          browseAllRestaurants = data.restaurants;
+
+          setPaging(data.nextPageToken || null, {
+            mode: 'near',
+            city: cityValue,
+            street: streetValue,
+            maxRadius: radius,
+            limit: 12
+          });
+
+          logSearchEvent({ kind: 'near', city: cityValue, street: streetValue, radius, source: 'browse' });
+
+          pushSearchHistory({ kind: 'near', city: cityValue, street: streetValue, radius });
+          return;
+        }
+
+        let url = '/api/restaurants?mode=browse&limit=100';
+        
+        if (searchQuery) {
+          url += `&query=${encodeURIComponent(searchQuery)}`;
+          if (cityValue) url += `&city=${encodeURIComponent(cityValue)}`;
+        } else {
+          if (nameValue) url += `&name=${encodeURIComponent(nameValue)}`;
+          if (cityValue) url += `&city=${encodeURIComponent(cityValue)}`;
+          if (!nameValue && !cityValue) url += '&city=Warszawa';
+        }
+
+        const resp = await fetch(url);
+        if (!resp.ok) throw new Error('HTTP ' + resp.status);
+        const data = await resp.json();
+        if (!data.success || !Array.isArray(data.restaurants)) {
+          browseAllRestaurants = [];
+          setPaging(null, null);
+          return;
+        }
+        browseAllRestaurants = data.restaurants;
+
+        setPaging(null, null);
+
+        if (searchQuery) {
+          logSearchEvent({ kind: 'query', query: searchQuery, city: cityValue || null, source: 'browse' });
+          pushSearchHistory({ kind: 'query', query: searchQuery });
+        } else if (nameValue || cityValue) {
+          logSearchEvent({ kind: 'namecity', query: nameValue || null, city: cityValue || null, source: 'browse' });
+          pushSearchHistory({ kind: 'namecity', name: nameValue, city: cityValue });
+        } else {
+          logSearchEvent({ kind: 'namecity', query: null, city: 'Warszawa', source: 'browse' });
+        }
+      } catch (e) {
+        console.error('Błąd ładowania restauracji (przeglądaj):', e);
+        browseAllRestaurants = [];
+      }
+    }
+
+    function getBrowseFilterState() {
+      const typeValue = (document.getElementById('browse-type')?.value || '').trim().toLowerCase();
+      const openNow = !!document.getElementById('browse-open-now')?.checked;
+      const onlyFavorites = !!document.getElementById('browse-only-favorites')?.checked;
+      const ratingMin = parseFloat(document.getElementById('browse-rating-min')?.value || '0') || 0;
+      return { typeValue, openNow, ratingMin, onlyFavorites };
+    }
+
+    function normalizeText(value) {
+      return String(value || '')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .trim();
+    }
+
+    function applyBrowseFilters() {
+      const resultsContainer = document.getElementById('browse-results');
+      const countEl = document.getElementById('browse-count');
+      if (!resultsContainer || !countEl) return;
+
+      if (!browseAllRestaurants.length) {
+        resultsContainer.innerHTML = '<div style="color:#888;text-align:center;padding:32px 0;">Brak wyników. Spróbuj zmienić kryteria i kliknąć „Wyszukaj”.</div>';
+        countEl.textContent = '0 wyników';
+        return;
+      }
+
+      const { typeValue, openNow, ratingMin, onlyFavorites } = getBrowseFilterState();
+      let filtered = browseAllRestaurants.slice();
+
+      filtered = filtered.filter(r => {
+        const type = normalizeText(r.type || '');
+        const selectedType = normalizeText(typeValue);
+        const matchesType = !selectedType || (type && type.includes(selectedType));
+        const openMatch = !openNow || r.open_now === true;
+        const rating = parseFloat(r.rating || '0') || 0;
+        const ratingMatch = rating >= ratingMin;
+
+        const favMatch = !onlyFavorites || (window.ResBookFavorites && typeof window.ResBookFavorites.has === 'function' && window.ResBookFavorites.has(r.id));
+
+        return matchesType && openMatch && ratingMatch && favMatch;
+      });
+
+      resultsContainer.innerHTML = '';
+      if (!filtered.length) {
+        resultsContainer.innerHTML = '<div style="color:#888;text-align:center;padding:32px 0;">Brak restauracji spełniających wybrane kryteria.</div>';
+        countEl.textContent = '0 wyników';
+        return;
+      }
+
+      const fallbackImage = 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=400&q=80';
+
+      filtered.forEach(r => {
+        const row = document.createElement('div');
+        row.className = 'browse-restaurant';
+        row.setAttribute('data-restaurant-id', r.id || '');
+        row.dataset.name = r.name || '';
+        row.dataset.city = r.city || '';
+        row.dataset.type = r.type || '';
+        row.dataset.rating = String(r.rating || '');
+        row.dataset.price = r.price_level || '';
+
+        let imageUrl = fallbackImage;
+        if (r.image) {
+          imageUrl = r.image.startsWith('http') ? r.image : `/api/restaurant-photo/${encodeURIComponent(r.image)}`;
+        }
+
+        const ratingVal = parseFloat(r.rating || '0') || 0;
+        const ratingHtml = ratingVal ? `<span class="rating" title="Ocena"><span class="star" aria-hidden="true">★</span> ${ratingVal.toFixed(1)}</span>` : '';
+
+        let descParts = [];
+        if (r.price_level) descParts.push(`Ceny: ${r.price_level}`);
+        if (typeof r.open_now === 'boolean') {
+          descParts.push(r.open_now ? 'Otwarte teraz' : 'Zamknięte');
+        } else if (r.hours && String(r.hours).trim() !== '') {
+          descParts.push(String(r.hours));
+        }
+
+        const desc = descParts.join(' • ');
+
+        row.innerHTML = `
+          <img src="${imageUrl}" alt="${r.name || 'Restauracja'}" onerror="this.onerror=null;this.src='${fallbackImage}';">
+          <button class="favorite-btn${(window.ResBookFavorites && window.ResBookFavorites.has && window.ResBookFavorites.has(r.id || '')) ? ' active' : ''}" aria-label="Ulubione" aria-pressed="${(window.ResBookFavorites && window.ResBookFavorites.has && window.ResBookFavorites.has(r.id || '')) ? 'true' : 'false'}" data-restaurant-id="${r.id || ''}" title="Ulubione">${(window.ResBookFavorites && window.ResBookFavorites.has && window.ResBookFavorites.has(r.id || '')) ? '♥' : '♡'}</button>
+          <button class="compare-btn compare-add-btn${(window.ResBookCompare && window.ResBookCompare.has && window.ResBookCompare.has(r.id || '')) ? ' active' : ''}" aria-label="Dodaj do porównania" aria-pressed="${(window.ResBookCompare && window.ResBookCompare.has && window.ResBookCompare.has(r.id || '')) ? 'true' : 'false'}" data-restaurant-id="${r.id || ''}" title="${(window.ResBookCompare && window.ResBookCompare.has && window.ResBookCompare.has(r.id || '')) ? 'Usuń z porównania' : 'Dodaj do porównania'}">
+            <span class="compare-add-plus" aria-hidden="true">${(window.ResBookCompare && window.ResBookCompare.has && window.ResBookCompare.has(r.id || '')) ? '✓' : '+'}</span>
+            <span class="compare-add-label" aria-hidden="true">${(window.ResBookCompare && window.ResBookCompare.has && window.ResBookCompare.has(r.id || '')) ? 'W porównaniu' : 'Dodaj do porównania'}</span>
+          </button>
+          <div class="info">
+            <h5>${r.name || 'Restauracja'}</h5>
+            <div class="meta">
+              <span class="type">${r.type || 'Inne'}</span>
+              <span class="city">${r.city || ''}</span>
+              ${ratingHtml}
+            </div>
+            <div class="desc">${desc || ''}</div>
+            <div class="actions">
+              <button class="details-btn browse-details-btn" data-restaurant-id="${r.id || ''}">Zobacz szczegóły</button>
+              <button class="browse-report-btn" data-restaurant-id="${r.id || ''}" type="button" style="padding:10px 14px;background:#fff;color:#2d7a4b;border:1.5px dashed rgba(45,122,75,0.55);border-radius:12px;font-size:0.92rem;font-weight:900;cursor:pointer;">Zgłoś problem</button>
+            </div>
+          </div>
+        `;
+
+        resultsContainer.appendChild(row);
+      });
+
+      countEl.textContent = filtered.length + ' restauracje';
+
+      if (window.ResBookFavorites && typeof window.ResBookFavorites.updateButtons === 'function') {
+        window.ResBookFavorites.updateButtons();
+      }
+    }
+
+    async function handleBrowseSearch(event) {
+      event.preventDefault();
+      const resultsContainer = document.getElementById('browse-results');
+      const countEl = document.getElementById('browse-count');
+      const onlyFavorites = !!document.getElementById('browse-only-favorites')?.checked;
+      if (resultsContainer && countEl) {
+        resultsContainer.innerHTML = onlyFavorites
+          ? '<div class="loading-text" style="color:#888;text-align:center;padding:32px 0;">Ładowanie ulubionych...</div>'
+          : '<div class="loading-text" style="color:#888;text-align:center;padding:32px 0;">Trwa wyszukiwanie restauracji...</div>';
+        countEl.textContent = 'Ładowanie...';
+      }
+
+      if (onlyFavorites) {
+        const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+        if (!isLoggedIn && typeof showCenterNotice === 'function') {
+          showCenterNotice('Zaloguj się, aby zobaczyć ulubione', { kind: 'info', title: 'Ulubione', durationMs: 2400, animated: false });
+        }
+        await loadBrowseFavorites();
+        setPaging(null, null);
+      } else {
+        await loadBrowseRestaurants();
+      }
+      applyBrowseFilters();
+    }
+
+    async function handleBrowseNearbyMe(event) {
+      event.preventDefault();
+
+      const radius = getBrowseRadiusMeters();
+
+      const resultsContainer = document.getElementById('browse-results');
+      const countEl = document.getElementById('browse-count');
+      if (resultsContainer && countEl) {
+        resultsContainer.innerHTML = '<div class="loading-text" style="color:#888;text-align:center;padding:32px 0;">Pobieranie lokalizacji...</div>';
+        countEl.textContent = 'Ładowanie...';
+      }
+
+      if (!('geolocation' in navigator)) {
+        browseAllRestaurants = [];
+        setPaging(null, null);
+        if (resultsContainer) resultsContainer.innerHTML = '<div style="color:#888;text-align:center;padding:32px 0;">Twoja przeglądarka nie obsługuje geolokalizacji.</div>';
+        if (countEl) countEl.textContent = '0 wyników';
+        return;
+      }
+
+      navigator.geolocation.getCurrentPosition(async (pos) => {
+        try {
+          const lat = pos && pos.coords ? pos.coords.latitude : null;
+          const lng = pos && pos.coords ? pos.coords.longitude : null;
+          if (typeof lat !== 'number' || typeof lng !== 'number') throw new Error('No coords');
+
+          const url = `/api/restaurants/nearby?limit=12&maxRadius=${encodeURIComponent(String(radius))}&lat=${encodeURIComponent(String(lat))}&lng=${encodeURIComponent(String(lng))}`;
+          const resp = await fetch(url);
+          if (!resp.ok) throw new Error('HTTP ' + resp.status);
+          const data = await resp.json();
+          if (!data.success || !Array.isArray(data.restaurants)) {
+            browseAllRestaurants = [];
+            setPaging(null, null);
+          } else {
+            browseAllRestaurants = data.restaurants;
+            setPaging(data.nextPageToken || null, {
+              mode: 'nearby',
+              lat,
+              lng,
+              maxRadius: radius,
+              limit: 12
+            });
+          }
+
+          logSearchEvent({ kind: 'nearby', radius, source: 'browse' });
+
+          pushSearchHistory({ kind: 'nearby', radius });
+        } catch (e) {
+          console.error('Błąd wyszukiwania w pobliżu:', e);
+          browseAllRestaurants = [];
+          setPaging(null, null);
+          if (typeof showCenterNotice === 'function') {
+            showCenterNotice('Nie udało się pobrać restauracji w pobliżu.', { kind: 'error', title: 'Geolokalizacja', durationMs: 2600, animated: false });
+          }
+        }
+        applyBrowseFilters();
+      }, (err) => {
+        console.error('Geolocation error:', err);
+        browseAllRestaurants = [];
+        if (resultsContainer) resultsContainer.innerHTML = '<div style="color:#888;text-align:center;padding:32px 0;">Nie udało się pobrać lokalizacji (odmowa lub błąd).</div>';
+        if (countEl) countEl.textContent = '0 wyników';
+        if (typeof showCenterNotice === 'function') {
+          showCenterNotice('Zezwól na lokalizację, aby użyć tej funkcji.', { kind: 'info', title: 'Geolokalizacja', durationMs: 2600, animated: false });
+        }
+        setPaging(null, null);
+      }, { enableHighAccuracy: false, timeout: 9000, maximumAge: 120000 });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      setupRestaurantModal();
+
+      const radiusEl = document.getElementById('browse-radius');
+      if (radiusEl) {
+        updateBrowseRadiusLabel();
+        radiusEl.addEventListener('input', () => updateBrowseRadiusLabel());
+        radiusEl.addEventListener('change', () => updateBrowseRadiusLabel());
+      }
+
+      const shortcutNearbyBtn = document.getElementById('browse-shortcut-nearby');
+      const shortcutStreetBtn = document.getElementById('browse-shortcut-street');
+      const shortcutFavsBtn = document.getElementById('browse-shortcut-favs');
+      const shortcutLastBtn = document.getElementById('browse-shortcut-last');
+
+      const onlyFavEl = document.getElementById('browse-only-favorites');
+
+      const applyHistoryItem = (item) => {
+        if (!item || !item.kind) return false;
+
+        if (onlyFavEl) onlyFavEl.checked = false;
+
+        const radius = parseInt(item.radius || '0', 10);
+        if (radiusEl && Number.isFinite(radius) && radius > 0) {
+          radiusEl.value = String(radius);
+          updateBrowseRadiusLabel();
+        }
+
+        if (item.kind === 'near') {
+          const cityEl = document.getElementById('browse-city');
+          const streetEl = document.getElementById('browse-street');
+          if (cityEl) cityEl.value = item.city || '';
+          if (streetEl) streetEl.value = item.street || '';
+          handleBrowseSearch({ preventDefault: () => {} });
+          return true;
+        }
+
+        if (item.kind === 'query') {
+          const qEl = document.getElementById('browse-search-query');
+          if (qEl) qEl.value = item.query || '';
+          handleBrowseSearch({ preventDefault: () => {} });
+          return true;
+        }
+
+        if (item.kind === 'namecity') {
+          const nameEl = document.getElementById('browse-name');
+          const cityEl = document.getElementById('browse-city');
+          if (nameEl) nameEl.value = item.name || '';
+          if (cityEl) cityEl.value = item.city || '';
+          handleBrowseSearch({ preventDefault: () => {} });
+          return true;
+        }
+
+        if (item.kind === 'nearby') {
+          handleBrowseNearbyMe({ preventDefault: () => {} });
+          return true;
+        }
+
+        return false;
+      };
+
+      if (shortcutNearbyBtn) {
+        shortcutNearbyBtn.addEventListener('click', (e) => handleBrowseNearbyMe(e));
+      }
+
+      if (shortcutStreetBtn) {
+        shortcutStreetBtn.addEventListener('click', () => {
+          const streetEl = document.getElementById('browse-street');
+          if (streetEl) streetEl.focus();
+        });
+      }
+
+      if (shortcutFavsBtn) {
+        shortcutFavsBtn.addEventListener('click', () => {
+          if (onlyFavEl) onlyFavEl.checked = true;
+          handleBrowseSearch({ preventDefault: () => {} });
+        });
+      }
+
+      if (shortcutLastBtn) {
+        shortcutLastBtn.addEventListener('click', () => {
+          const items = readSearchHistory();
+          const last = items && items.length ? items[0] : null;
+          if (!last) {
+            if (typeof showCenterNotice === 'function') {
+              showCenterNotice('Brak historii wyszukiwań.', { kind: 'info', title: 'Skróty', durationMs: 2200, animated: false });
+            }
+            return;
+          }
+          const ok = applyHistoryItem(last);
+          if (!ok && typeof showCenterNotice === 'function') {
+            showCenterNotice('Nie udało się odtworzyć ostatniego wyszukiwania.', { kind: 'error', title: 'Skróty', durationMs: 2400, animated: false });
+          }
+        });
+      }
+
+      if (typeof setupFavorites === 'function') setupFavorites();
+      if (window.ResBookFavorites && typeof window.ResBookFavorites.load === 'function') {
+        window.ResBookFavorites.load().then(() => {
+          if (browseAllRestaurants.length) applyBrowseFilters();
+        });
+      }
+
+      const searchBtn = document.getElementById('browse-search-btn');
+      if (searchBtn) {
+        searchBtn.addEventListener('click', handleBrowseSearch);
+      }
+
+      const nearbyBtn = document.getElementById('browse-nearby-btn');
+      if (nearbyBtn) {
+        nearbyBtn.addEventListener('click', handleBrowseNearbyMe);
+      }
+
+      const loadMoreBtn = document.getElementById('browse-load-more-btn');
+      if (loadMoreBtn) {
+        loadMoreBtn.addEventListener('click', async () => {
+          if (!browseNextPageToken || !browsePagingContext) return;
+
+          const originalText = loadMoreBtn.textContent;
+          loadMoreBtn.disabled = true;
+          loadMoreBtn.textContent = 'Ładowanie...';
+
+          try {
+            const ctx = browsePagingContext;
+            const token = browseNextPageToken;
+            let url = '';
+
+            if (ctx.mode === 'near') {
+              url = `/api/restaurants/near?limit=${encodeURIComponent(String(ctx.limit || 12))}&maxRadius=${encodeURIComponent(String(ctx.maxRadius || 3000))}&city=${encodeURIComponent(String(ctx.city || ''))}&street=${encodeURIComponent(String(ctx.street || ''))}&pageToken=${encodeURIComponent(String(token))}`;
+            } else if (ctx.mode === 'nearby') {
+              url = `/api/restaurants/nearby?limit=${encodeURIComponent(String(ctx.limit || 12))}&maxRadius=${encodeURIComponent(String(ctx.maxRadius || 3000))}&lat=${encodeURIComponent(String(ctx.lat))}&lng=${encodeURIComponent(String(ctx.lng))}&pageToken=${encodeURIComponent(String(token))}`;
+            } else {
+              setPaging(null, null);
+              return;
+            }
+
+            const resp = await fetch(url);
+            if (!resp.ok) throw new Error('HTTP ' + resp.status);
+            const data = await resp.json();
+            if (!data || !data.success) throw new Error('Bad response');
+
+            const next = data && data.nextPageToken ? String(data.nextPageToken) : null;
+            const more = data && Array.isArray(data.restaurants) ? data.restaurants : [];
+            browseAllRestaurants = mergeUniqueById(browseAllRestaurants, more);
+            setPaging(next, browsePagingContext);
+
+            if (browsePagingContext && browsePagingContext.mode === 'near') {
+              logSearchEvent({ kind: 'near', city: String(browsePagingContext.city || ''), street: String(browsePagingContext.street || ''), radius: browsePagingContext.maxRadius || null, source: 'paging' });
+            } else if (browsePagingContext && browsePagingContext.mode === 'nearby') {
+              logSearchEvent({ kind: 'nearby', radius: browsePagingContext.maxRadius || null, source: 'paging' });
+            }
+
+            applyBrowseFilters();
+          } catch (e) {
+            console.error('Load more error:', e);
+            if (typeof showCenterNotice === 'function') {
+              showCenterNotice('Nie udało się pobrać kolejnych wyników.', { kind: 'error', title: 'Wyniki', durationMs: 2600, animated: false });
+            }
+          } finally {
+            loadMoreBtn.disabled = false;
+            loadMoreBtn.textContent = originalText;
+          }
+        });
+      }
+
+      const resultsContainer = document.getElementById('browse-results');
+      if (resultsContainer) {
+        let reportPopoverEl = null;
+        let reportPopoverAnchor = null;
+
+        const closeReportPopover = () => {
+          if (reportPopoverEl) {
+            reportPopoverEl.remove();
+            reportPopoverEl = null;
+          }
+          reportPopoverAnchor = null;
+        };
+
+        const issueOptions = [
+          { id: 'too_far', label: 'Za daleko / nie jest najbliżej' },
+          { id: 'wrong_city', label: 'Złe miasto / zła lokalizacja' },
+          { id: 'wrong_type', label: 'Zły typ kuchni' },
+          { id: 'duplicate', label: 'Duplikat' },
+          { id: 'closed', label: 'Zamknięte / nieaktualne' },
+          { id: 'other', label: 'Inny problem' }
+        ];
+
+        const openReportPopover = (btn, payload) => {
+          if (!btn) return;
+
+          if (reportPopoverEl && reportPopoverAnchor === btn) {
+            closeReportPopover();
+            return;
+          }
+
+          closeReportPopover();
+          reportPopoverAnchor = btn;
+
+          const rect = btn.getBoundingClientRect();
+          const top = rect.bottom + window.scrollY + 6;
+          const left = Math.min(
+            window.scrollX + window.innerWidth - 320,
+            Math.max(window.scrollX + 12, rect.left + window.scrollX)
+          );
+
+          const pop = document.createElement('div');
+          pop.style.cssText = `
+            position:absolute;
+            top:${top}px;
+            left:${left}px;
+            width:300px;
+            z-index:3000;
+            background:#fff;
+            border:1px solid rgba(0,0,0,0.12);
+            border-radius:12px;
+            box-shadow:0 12px 30px rgba(0,0,0,0.12);
+            padding:10px 10px 10px;
+          `;
+
+          const title = document.createElement('div');
+          title.style.cssText = 'font-weight:900;color:#2d7a4b;margin-bottom:8px;';
+          title.textContent = 'Jaki problem?';
+
+          const list = document.createElement('div');
+          list.style.cssText = 'display:flex;flex-direction:column;gap:8px;';
+
+          issueOptions.forEach(opt => {
+            const label = document.createElement('label');
+            label.style.cssText = 'display:flex;align-items:flex-start;gap:10px;font-size:0.95rem;color:#333;cursor:pointer;';
+
+            const input = document.createElement('input');
+            input.type = 'checkbox';
+            input.value = opt.id;
+            input.style.marginTop = '2px';
+
+            const text = document.createElement('span');
+            text.textContent = opt.label;
+
+            label.appendChild(input);
+            label.appendChild(text);
+            list.appendChild(label);
+          });
+
+          const actions = document.createElement('div');
+          actions.style.cssText = 'display:flex;gap:8px;justify-content:flex-end;margin-top:10px;';
+
+          const cancelBtn = document.createElement('button');
+          cancelBtn.type = 'button';
+          cancelBtn.textContent = 'Anuluj';
+          cancelBtn.style.cssText = 'padding:8px 10px;border-radius:10px;background:#fff;color:#2d7a4b;border:1.5px solid #2d7a4b;font-weight:900;cursor:pointer;';
+
+          const saveBtn = document.createElement('button');
+          saveBtn.type = 'button';
+          saveBtn.textContent = 'Zapisz';
+          saveBtn.style.cssText = 'padding:8px 10px;border-radius:10px;background:#2d7a4b;color:#fff;border:none;font-weight:900;cursor:pointer;';
+
+          cancelBtn.addEventListener('click', () => closeReportPopover());
+          saveBtn.addEventListener('click', () => {
+            const checked = Array.from(pop.querySelectorAll('input[type="checkbox"]')).filter(x => x.checked).map(x => x.value);
+            if (!checked.length) {
+              if (typeof showCenterNotice === 'function') {
+                showCenterNotice('Zaznacz przynajmniej jeden problem.', { kind: 'info', title: 'Feedback', durationMs: 2200, animated: false });
+              }
+              return;
+            }
+
+            pushReport({
+              ...payload,
+              issues: checked
+            });
+
+            closeReportPopover();
+            if (typeof showCenterNotice === 'function') {
+              showCenterNotice('Zgłoszenie wysłane', { kind: 'info', title: 'Feedback', durationMs: 2000, animated: false });
+            }
+          });
+
+          actions.appendChild(cancelBtn);
+          actions.appendChild(saveBtn);
+
+          pop.appendChild(title);
+          pop.appendChild(list);
+          pop.appendChild(actions);
+          document.body.appendChild(pop);
+          reportPopoverEl = pop;
+
+          const onDocClick = (evt) => {
+            const t = evt && evt.target;
+            if (!reportPopoverEl) return;
+            if (t === btn || (btn.contains && btn.contains(t))) return;
+            if (reportPopoverEl.contains && reportPopoverEl.contains(t)) return;
+            closeReportPopover();
+          };
+
+          const onKeyDown = (evt) => {
+            if (evt && evt.key === 'Escape') closeReportPopover();
+          };
+
+          setTimeout(() => {
+            document.addEventListener('click', onDocClick, { capture: true });
+            document.addEventListener('keydown', onKeyDown);
+            const cleanup = () => {
+              if (reportPopoverEl) {
+                setTimeout(cleanup, 250);
+                return;
+              }
+              document.removeEventListener('click', onDocClick, { capture: true });
+              document.removeEventListener('keydown', onKeyDown);
+            };
+            cleanup();
+          }, 0);
+        };
+
+        resultsContainer.addEventListener('click', (e) => {
+          const btn = e.target && e.target.closest ? e.target.closest('.browse-report-btn') : null;
+          if (!btn) return;
+
+          const id = btn.getAttribute('data-restaurant-id') || '';
+          const card = btn.closest('.browse-restaurant');
+          const name = card ? (card.dataset.name || '') : '';
+          const city = card ? (card.dataset.city || '') : '';
+          const type = card ? (card.dataset.type || '') : '';
+
+          const street = (document.getElementById('browse-street')?.value || '').trim();
+          const cityInput = (document.getElementById('browse-city')?.value || '').trim();
+          const query = (document.getElementById('browse-search-query')?.value || '').trim();
+          const radius = getBrowseRadiusMeters();
+          const mode = browsePagingContext && browsePagingContext.mode ? browsePagingContext.mode : (street ? 'near' : 'browse');
+
+          openReportPopover(btn, {
+            restaurantId: id,
+            name,
+            city,
+            type,
+            mode,
+            context: { cityInput, street, query, radius },
+            page: 'przegladaj'
+          });
+        });
+      }
+
+      const resetBtn = document.getElementById('browse-reset-btn');
+      if (resetBtn) {
+        resetBtn.addEventListener('click', () => {
+          const setValue = (id, value) => {
+            const el = document.getElementById(id);
+            if (el) el.value = value;
+          };
+          setValue('browse-search-query', '');
+          setValue('browse-name', '');
+          setValue('browse-city', '');
+          setValue('browse-street', '');
+          setValue('browse-type', '');
+          setValue('browse-rating-min', '0');
+          setValue('browse-radius', '3000');
+          updateBrowseRadiusLabel();
+
+          const openNowEl = document.getElementById('browse-open-now');
+          if (openNowEl) openNowEl.checked = false;
+
+          const onlyFavEl = document.getElementById('browse-only-favorites');
+          if (onlyFavEl) onlyFavEl.checked = false;
+
+          browseAllRestaurants = [];
+          setPaging(null, null);
+
+          const resultsContainer = document.getElementById('browse-results');
+          const countEl = document.getElementById('browse-count');
+          if (resultsContainer) {
+            resultsContainer.innerHTML = '<div style="color:#888;text-align:center;padding:32px 0;">Użyj filtrów po lewej i kliknij „Wyszukaj”, aby zobaczyć restauracje.</div>';
+          }
+          if (countEl) countEl.textContent = 'Brak wyników';
+        });
+      }
+
+      const searchQueryEl = document.getElementById('browse-search-query');
+      if (searchQueryEl) {
+        searchQueryEl.addEventListener('keypress', (e) => {
+          if (e.key === 'Enter') handleBrowseSearch(e);
+        });
+      }
+
+      const filterEls = ['browse-type', 'browse-open-now', 'browse-only-favorites', 'browse-rating-min'];
+      filterEls.forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const eventName = el.tagName === 'SELECT' || el.type === 'checkbox' ? 'change' : 'input';
+        el.addEventListener(eventName, () => {
+          if (id === 'browse-only-favorites' && el.checked) {
+            const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+            if (!isLoggedIn && typeof showCenterNotice === 'function') {
+              showCenterNotice('Zaloguj się, aby filtrować po ulubionych', { kind: 'info', title: 'Ulubione', durationMs: 2400, animated: false });
+            }
+            loadBrowseFavorites().then(() => {
+              setPaging(null, null);
+              applyBrowseFilters();
+            });
+            return;
+          }
+          if (browseAllRestaurants.length) applyBrowseFilters();
+        });
+      });
+
+      window.addEventListener('favorites-changed', () => {
+        if (browseAllRestaurants.length) applyBrowseFilters();
+      });
+
+      window.addEventListener('auth-changed', () => {
+        if (window.ResBookFavorites && typeof window.ResBookFavorites.load === 'function') {
+          window.ResBookFavorites.load().then(() => {
+            if (browseAllRestaurants.length) applyBrowseFilters();
+          });
+        }
+      });
+
+      try {
+        const params = new URLSearchParams(window.location.search || '');
+        const auto = params.get('auto');
+        if (auto === '1') {
+          const kind = (params.get('kind') || '').trim();
+          const radius = parseInt(params.get('radius') || '0', 10);
+          if (radiusEl && Number.isFinite(radius) && radius > 0) {
+            radiusEl.value = String(radius);
+            updateBrowseRadiusLabel();
+          }
+
+          if (kind === 'near') {
+            const city = params.get('city') || '';
+            const street = params.get('street') || '';
+            const cityEl = document.getElementById('browse-city');
+            const streetEl = document.getElementById('browse-street');
+            if (cityEl) cityEl.value = city;
+            if (streetEl) streetEl.value = street;
+            handleBrowseSearch({ preventDefault: () => {} });
+          } else if (kind === 'query') {
+            const q = params.get('query') || '';
+            const qEl = document.getElementById('browse-search-query');
+            if (qEl) qEl.value = q;
+            handleBrowseSearch({ preventDefault: () => {} });
+          } else if (kind === 'namecity') {
+            const name = params.get('name') || '';
+            const city = params.get('city') || '';
+            const nameEl = document.getElementById('browse-name');
+            const cityEl = document.getElementById('browse-city');
+            if (nameEl) nameEl.value = name;
+            if (cityEl) cityEl.value = city;
+            handleBrowseSearch({ preventDefault: () => {} });
+          } else if (kind === 'nearby') {
+            handleBrowseNearbyMe({ preventDefault: () => {} });
+          }
+        }
+      } catch (e) {
+        console.warn('Auto-run params error:', e);
+      }
+    });
+    </script>
+    <script src="google-auth.js"></script>
+</body>
+</html>
